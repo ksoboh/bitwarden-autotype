@@ -21,7 +21,7 @@ This is Khalid's fork: https://github.com/ksoboh/bitwarden-autotype (public; ups
 binaries with hash checks and puts a shortcut on the Desktop. Record: vault note "Bitwarden Auto-Type".
 
 WHAT IS IN THIS FOLDER
-  bw-at.ahk, Lib\          the tool's source (AutoHotkey v1 script, about 5,200 lines), audited, 7 local patches (below)
+  bw-at.ahk, Lib\          the tool's source (AutoHotkey v1 script, about 5,200 lines), audited, 8 local patches (below)
   bw-at.ini                its settings file (portable mode). After login it holds the Bitwarden email, and the API
                            client id + client secret in PLAIN TEXT when the API-key login is used.
   bw.exe                   Bitwarden CLI 2026.10.1, official release (GitHub bitwarden/clients, tag cli-v2026.10.1).
@@ -119,6 +119,10 @@ LOCAL PATCHES (git shows the files as modified; re-apply after any git pull)
   7. Lib\Match.ahk        after a picker closes, wait for the target window to be active again (WinWaitActive +
                           150 ms) before typing. Added 2026-11-09 after Ubisoft Connect (a Chromium web view, not
                           elevated) received nothing when the login was chosen from the picker
+  8. Lib\Bitwarden.ahk    Bitwarden_Status(): the CLI's error channel shares the pipe with its output, so "bw status"
+                          can print a plain-text line before or instead of the JSON. The status check takes the JSON
+                          part and keeps the last good status when there is none (before: "Failed to parse JSON"
+                          crash). Added 2026-11-15; self-check tests\statustest.ahk
   Also: data.json was pre-created with one "bw status" run, because a fresh CLI prints "Could not find data
   file..., creating it instead." and the script would have read that line as part of the session key.
   Git in this folder: never "git add" or commit here. bw-at.ini is a tracked upstream file that now holds the API
@@ -130,7 +134,7 @@ TESTED 2026-11-08 (again after patch 5): load check clean, starts with the porta
 Khalid's vault). First real check: log in, add app://notepad.exe to a test login in Bitwarden, open Notepad,
 press Ctrl+Alt+A.
 
-UPDATE: none expected from upstream. If ever: git pull, then re-apply the 7 patches. New bw.exe: download the
+UPDATE: none expected from upstream. If ever: git pull, then re-apply the 8 patches. New bw.exe: download the
 bw-windows-<ver>.zip from GitHub bitwarden/clients (cli-v<ver> tag) and compare its SHA-256 with the winget manifest
 (microsoft/winget-pkgs, manifests/b/Bitwarden/CLI/<ver>/Bitwarden.CLI.installer.yaml) before replacing it.
 REMOVE: Exit the tray app and delete this folder. If Autorun was turned on, turn it off first (or delete the

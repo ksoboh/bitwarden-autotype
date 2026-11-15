@@ -10,7 +10,7 @@ It does NOT replace Bitwarden application as entries can't be added/edited. They
 
 Upstream stopped in 2022. This fork keeps the tool working with today's Bitwarden CLI and runs it from source with a portable AutoHotkey 1.1, so the code you read is the code that runs. The source was audited before use: no telemetry, no hidden network calls, and the machine-code JSON parser in `Lib\JSON.ahk` is byte-identical to the published [cJson.ahk 0.4.0](https://github.com/G33kDude/cJson.ahk).
 
-What is different (7 local patches, details and the audit in `README.txt`):
+What is different (8 local patches, details and the audit in `README.txt`):
 
 - Logs in with Bitwarden CLI 2024.09 and newer (the `global_account_activeAccountId` state key); no more "You are already logged in".
 - Lock and Logout really drop the decrypted vault and the master password from memory; unlock loads them again.
