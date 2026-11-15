@@ -103,6 +103,10 @@ Bitwarden_Status()
 		Alert(0x10, out)
 		Exit
 	}
+	; Local patch 8: stderr shares the pipe, so the CLI can print a plain-text line before
+	; (or instead of) the JSON; take the JSON part, and keep the last good status if there is none
+	if !RegExMatch(out, "s)\{.*\}", out)
+		return
 	BwStatus := JSON.Load(out)
 	lastSync := RegExReplace(BwStatus.lastSync, "\D|.{4}$")
 	epoch := Epoch(lastSync) + Epoch(A_Now) - Epoch()
